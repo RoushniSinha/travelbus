@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "home": "Home",
+    "search": "Search",
+    "stories": "Stories",
+    "community": "Community",
+    "live_tracking": "Live Tracking",
+    "login": "Login",
+    "register": "Register",
+    "profile": "Profile",
+    "my_bookings": "My Bookings",
+    "logout": "Logout",
+    "admin": "Admin Dashboard"
+  },
+  "home": {
+    "hero_title": "Travel the Premium Way",
+    "hero_subtitle": "Book premium bus tickets across India with real-time tracking and premium comfort.",
+    "search_from": "From City",
+    "search_to": "To City",
+    "search_date": "Date",
+    "search_btn": "Search",
+    "why_choose": "Why Choose TravelBus?",
+    "why_desc": "We redefine bus travel with premium services and modern technology.",
+    "live_tracking_title": "Know exactly where your bus is.",
+    "live_tracking_desc": "Our elite fleet is equipped with high-precision GPS. Track your journey, share your live location with loved ones, and never wait at a bus stop again.",
+    "popular_routes": "Popular Routes",
+    "popular_routes_desc": "Most traveled routes by our elite members."
+  },
+  "profile": {
+    "title": "My Profile",
+    "personal_info": "Personal Information",
+    "edit_profile": "Edit Profile",
+    "full_name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "bio": "About You",
+    "save_changes": "Save Changes",
+    "cancel": "Cancel",
+    "notifications": "Notification Preferences",
+    "security": "Security",
+    "my_reviews": "My Reviews",
+    "delete_account": "Delete Account",
+    "delete_confirm": "Are you sure you want to delete your account? This action is irreversible.",
+    "change_password": "Change Password",
+    "old_password": "Old Password",
+    "new_password": "New Password",
+    "confirm_password": "Confirm New Password"
+  }
+}

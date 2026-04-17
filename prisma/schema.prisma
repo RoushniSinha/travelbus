@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model City {
+  id        String   @id @default(cuid())
+  name      String
+  state     String
+  code      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sourceRoutes      Route[] @relation("SourceCity")
+  destinationRoutes Route[] @relation("DestinationCity")
+
+  @@index([name])
+}
+
+model Route {
+  id            String   @id @default(cuid())
+  sourceId      String
+  destinationId String
+  distance      Float
+  duration      String
+  basePrice     Decimal
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  source      City @relation("SourceCity", fields: [sourceId], references: [id])
+  destination City @relation("DestinationCity", fields: [destinationId], references: [id])
+  buses       Bus[]
+
+  @@unique([sourceId, destinationId])
+}
+
+model Bus {
+  id            String   @id @default(cuid())
+  routeId       String
+  busNumber     String   @unique
+  operatorName  String
+  busType       BusType
+  departureTime DateTime
+  arrivalTime   DateTime
+  totalSeats    Int
+  availableSeats Int
+  price         Decimal
+  amenities     String[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  route Route @relation(fields: [routeId], references: [id])
+
+  @@index([routeId, departureTime])
+}
+
+enum BusType {
+  AC_SLEEPER
+  NON_AC_SLEEPER
+  AC_SEATER
+  LUXURY
+}
